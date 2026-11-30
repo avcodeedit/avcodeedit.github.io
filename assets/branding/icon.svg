@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="icon-title"><title id="icon-title">AVCodeEdit</title><g id="emblem">
+  <circle cx="64" cy="64" r="59" fill="#F1F3FA" />
+  <circle cx="64" cy="64" r="58.2" fill="none" stroke="#CDD7ED" stroke-width="1.6" />
+  <g fill="none" stroke="#8EA5CF" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M25 51 13 64l12 13" />
+    <path d="m103 51 12 13-12 13" />
+  </g>
+  <g id="edited-signal"><rect x="32" y="51.0" width="8" height="26" rx="3" fill="#A7BCE2" /><rect x="42.8" y="37.0" width="8" height="54" rx="3" fill="#A7BCE2" /><rect x="53.6" y="45.0" width="8" height="38" rx="3" fill="#B4CBA6" /><rect x="64.4" y="26.0" width="8" height="64" rx="3" fill="#EFD18A" /><rect x="75.2" y="51.0" width="8" height="26" rx="3" fill="#B4CBA6" /><path d="M81 56.9Q81 55.1 82.7 56.2l10.4 6.3q2.5 1.5 0 3L82.7 71.8Q81 72.9 81 71.1Z" fill="#B4CBA6" transform="translate(6.5 0)" /></g></g></svg>
