@@ -57,6 +57,15 @@
   const lerp=(a,b,t)=>Math.round(a+(b-a)*t);
   const heat=(scale,t)=>`rgb(${scale[0].map((value,i)=>lerp(value,scale[1][i],t)).join(',')})`;
   const isSubjective=m=>TIER[m.group][0]==='Subjective';
+  const HARNESS={
+    openai:'Codex', anthropic:'Claude Code', gemini:'Antigravity', kimi:'Kimi Code',
+    qwen:'Qwen Code', zai:'ZCode', deepseek:'DSH', xiaomi:'MiMo Code'
+  };
+  const METRIC_COLUMNS={
+    AS:'appearance-column', AVC:'correspondence-column', AVS:'synchronization-column',
+    MS:'long-metric-column', FP:'long-metric-column', VP:'long-metric-column'
+  };
+  const modelHeading='Model<span class="harness-heading"> Native harness</span>';
   let setting='Overall',filter='all',sort=null,descending=true;
 
   function renderBoard(){
@@ -75,10 +84,10 @@
     });
     $('board').querySelector('colgroup')?.remove();
     const columns=document.createElement('colgroup');
-    const colHTML=m=>`<col${({AS:'appearance-column',AVC:'correspondence-column',AVS:'synchronization-column'})[m.id]?` class="${({AS:'appearance-column',AVC:'correspondence-column',AVS:'synchronization-column'})[m.id]}"`:''}>`;
+    const colHTML=m=>METRIC_COLUMNS[m.id]?`<col class="${METRIC_COLUMNS[m.id]}">`:'<col>';
     columns.innerHTML='<col class="model-column">'+metrics.map(colHTML).join('');
     $('board').prepend(columns);
-    let header='<tr class="head-t1"><th class="th-model" scope="col" rowspan="3">Model</th>';
+    let header=`<tr class="head-t1"><th class="th-model" scope="col" rowspan="3">${modelHeading}</th>`;
     header+=top.map((g,i)=>`<th scope="colgroup" colspan="${g.count}"${i?' class="gsep"':''} style="color:${tierColor[g.name]}">${esc(g.name)}</th>`).join('');
     header+='</tr><tr class="head-t2">'+sub.map((g,i)=>`<th scope="colgroup" colspan="${g.count}"${i?' class="gsep"':''} style="color:${subColor[g.name]}">${esc(g.name)}</th>`).join('')+'</tr><tr class="head-metrics">';
     header+=metrics.map((m,i)=>{
@@ -92,7 +101,10 @@
 
     function rowHTML(row,baseline=false,shownMetrics=metrics){
       const label=baseline?'Baseline (Source video)':row.name;
-      let html=`<tr data-model="${baseline?'baseline':row.id}" class="${baseline?'source-baseline':row.group==='open'?'open-model':''}"><td><span class="model-name">${baseline?'':`<img src="${esc(row.icon)}" alt="" loading="lazy">`}${esc(label)}</span></td>`;
+      const name=`<span class="model-name">${baseline?'':`<img src="${esc(row.icon)}" alt="" loading="lazy">`}${esc(label)}</span>`;
+      const harness=baseline?null:HARNESS[row.family];
+      const identity=harness?`<span class="model-identity">${name}<span class="model-harness">${esc(harness)}</span></span>`:name;
+      let html=`<tr data-model="${baseline?'baseline':row.id}" class="${baseline?'source-baseline':row.group==='open'?'open-model':''}"><td>${identity}</td>`;
       html+=shownMetrics.map((m,i)=>{
         const cell=baseline?data.baseline[m.id]:get(row,m.id);
         if(cell?.value==null)return `<td data-metric="${m.id}" class="pending${starts.has(i)?' gsep':''}">—</td>`;
@@ -129,7 +141,7 @@
         const active=sort===m.id?` active ${descending?'desc':'asc'}`:'';
         return `<th scope="col" aria-sort="${sort===m.id?(descending?'descending':'ascending'):'none'}"><button class="sort${active}" data-sort="${m.id}" title="${esc(m.name)} — higher is better">${esc(m.name)}<span class="dir up" aria-hidden="true">↑</span></button></th>`;
       }).join('');
-      return `<section class="board-group-section" data-metric-group="${esc(group.name)}" aria-labelledby="board-group-${index}"><h3 id="board-group-${index}">${esc(title)}</h3><div class="board-group-panel"><table class="board board-group"><caption class="sr-only">${esc(setting+' results: '+title)}</caption><colgroup><col class="model-column">${group.metrics.map(colHTML).join('')}</colgroup><thead><tr class="head-metrics"><th class="th-model" scope="col">Model</th>${headers}</tr></thead><tbody>${bodyHTML(group.metrics)}</tbody></table></div></section>`;
+      return `<section class="board-group-section" data-metric-group="${esc(group.name)}" aria-labelledby="board-group-${index}"><h3 id="board-group-${index}">${esc(title)}</h3><div class="board-group-panel"><table class="board board-group"><caption class="sr-only">${esc(setting+' results: '+title)}</caption><colgroup><col class="model-column">${group.metrics.map(colHTML).join('')}</colgroup><thead><tr class="head-metrics"><th class="th-model" scope="col">${modelHeading}</th>${headers}</tr></thead><tbody>${bodyHTML(group.metrics)}</tbody></table></div></section>`;
     }).join('');
     const ramp=(scale,label)=>`<span class="leg">${[0,.25,.5,.75,1].map(t=>`<i style="background:${heat(scale,t)}"></i>`).join('')}<em>${label}: darker is better</em></span>`;
     $('heat-legend').innerHTML=(setting==='Overall'?ramp(OBJECTIVE,'Objective'):'')+ramp(SUBJECTIVE,'Subjective');

@@ -19,6 +19,7 @@
 .board .sort{overflow-wrap:normal;word-break:normal}
 .board .sort .dir{display:block;margin:2px 0 0;line-height:1}
 .board .sort.active .dir{display:none}
+.board .sort.active::after{display:block;margin:2px 0 0;font-size:8.5px;line-height:1}
 .board col.model-column{width:154px}
 .board col.appearance-column{width:72px}
 .board col.correspondence-column{width:78px}
@@ -26,6 +27,9 @@
 .board .th-model,.board td:first-child{position:static;width:auto;max-width:none;min-width:0;padding-left:8px}
 .board .model-name{font-size:11.5px;line-height:1.35;white-space:normal;min-width:0;gap:5px}
 .board .model-name img{flex:0 0 15px;width:15px;height:15px}
+.board .harness-heading,.board .model-harness{color:var(--ink-mute);font-size:11px;font-weight:400;line-height:1.25;letter-spacing:normal;text-transform:none}
+.board .harness-heading{float:right;margin-inline-start:8px}
+.board .model-identity{display:flex;align-items:center;justify-content:space-between;column-gap:7px}
 .board .sort[data-sort="AS"]{overflow-wrap:normal;word-break:normal}
 .board-groups{display:none}
 .board-group-section{min-width:0}
@@ -40,6 +44,18 @@
 @media(max-width:1279px){
   #board-panel>.board-scroll{display:none}
   .board-groups{display:grid;gap:24px}
+}
+@media(min-width:1280px){
+  #board col.model-column{width:215px}
+  #board col.appearance-column{width:64px}
+  #board col.correspondence-column,#board col.synchronization-column{width:74px}
+  #board col.long-metric-column{width:57px}
+  #board .sort{font-size:8.5px}
+  #board .model-identity .model-name{white-space:nowrap}
+}
+@media(max-width:767px){
+  .board-group-section:not(:first-child) :is(.harness-heading,.model-harness){display:none}
+  .board-group-section:first-child col.model-column{width:min(215px,74%)}
 }
 @media(max-width:360px){.board-group .sort,.board-group .sort.compact{font-size:9.5px}.board-group .head-metrics th{padding:8px 1px}}
 @media(max-width:680px){.av-pair-grid{grid-template-columns:1fr}}
